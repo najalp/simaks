@@ -27,8 +27,7 @@ if ! git diff --cached --quiet; then
         exit 2
     fi
 
-    git commit -m "$commit_message" \
-        -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+    git commit -m "$commit_message"
 fi
 
 git push --all --set-upstream origin
