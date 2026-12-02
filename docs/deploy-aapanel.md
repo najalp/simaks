@@ -22,7 +22,15 @@ Buat website di aaPanel, misalnya `simaks.domain-anda.id`, dan gunakan direktori
 /www/wwwroot/simaks.domain-anda.id
 ```
 
-Unggah/ekstrak kode proyek ke direktori tersebut. Jika memakai Git, clone repositori setelah kode tersedia di GitHub. Jika mengunggah arsip, jangan sertakan `.git`, `.env`, `vendor`, atau `node_modules`.
+Clone kode ke direktori tersebut melalui SSH:
+
+```bash
+cd /www/wwwroot
+git clone https://github.com/najalp/simaks.git simaks.domain-anda.id
+cd simaks.domain-anda.id
+```
+
+Jika mengunggah arsip, jangan sertakan `.git`, `.env`, `vendor`, atau `node_modules`.
 
 Atur **Document Root** website ke:
 
@@ -34,7 +42,11 @@ Document root harus `public`, bukan direktori proyek. Aktifkan PHP-FPM untuk web
 
 ## 3. Buat dan isi database
 
-Di aaPanel, buat database MySQL/MariaDB dan pengguna database khusus SIMAKS. Berikan pengguna tersebut hak akses ke database SIMAKS saja. Impor `database/simf9154_simaks.sql` melalui phpMyAdmin aaPanel.
+Di aaPanel, buat database MySQL/MariaDB dan pengguna database khusus SIMAKS. Berikan pengguna tersebut hak akses ke database SIMAKS saja. Impor `database/simf9154_simaks.sql` melalui phpMyAdmin aaPanel atau terminal:
+
+```bash
+mysql -u simaks_user -p simaks < database/simf9154_simaks.sql
+```
 
 Dump tersebut sudah berisi tabel dan data awal. Karena itu, untuk instalasi ini **jangan jalankan `php artisan migrate` setelah impor**; migrasi bisa mencoba membuat tabel yang sudah ada.
 
